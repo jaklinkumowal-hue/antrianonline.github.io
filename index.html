@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script
+        src="https://kit.fontawesome.com/64d58efce2.js"
+        crossorigin="anonymous"
+        ></script>
+        <link rel="icon" href="app/image/logo_6.png" >
+        <link rel="stylesheet" href="app/css/style1.css" />
+        <title>Dashboard</title>
+    </head>
+    <body>
+        <div class="container">
+        <div class="forms-container">
+            <div class="signin-signup">
+            <form id="form" action="app/add/tambah_data.php" method="POST" class="sign-in-form" onsubmit="return validateForm()">
+                <h2 class="title">FORM ANTRIAN</h2>
+
+                <!-- Input Nama -->
+                <div class="input-field">
+                    <i class="fa fa-user"></i>
+                    <input type="text" id="nama" name="nama" placeholder="Nama" required />
+                </div>
+
+                <!-- Input Nomor WhatsApp -->
+                <div class="input-field">
+                    <i class="fab fa-whatsapp"></i>
+                    <input type="text" id="no_wa" name="no_wa" placeholder="Nomor WhatsApp"
+                        inputmode="numeric" maxlength="15" required />
+                </div>
+
+                <!-- Input Keterangan -->
+                <div class="input-field">
+                    <i class="fa fa-list-alt"></i>
+                    <input type="text" id="keterangan" name="keterangan" placeholder="Keterangan" required />
+                </div>
+
+                <!-- Pilih Loket -->
+                <div class="input-field">
+                    <i class="far fa-address-card"></i>
+                    <select class="form-control" name="loket" required>
+                        <option value="" disabled selected hidden>Loket</option>
+                        <option value="Penaksir">Penaksir</option>
+                        <option value="Kasir">Kasir</option>
+                    </select>
+                </div>
+
+                <!-- Pilih UPC -->
+                <div class="input-field">
+                    <i class="fas fa-building"></i>
+                    <select class="form-control" name="upc" required>
+                        <option value="" disabled selected hidden>UPC</option>
+                        <option value="Walian">Walian</option>
+                        <option value="Paslaten">Paslaten</option>
+                        <option value="Kamasi">Kamasi</option>
+                        <option value="Matani">Matani</option>
+                    </select>
+                </div>
+
+                <!-- Tombol Submit -->
+                <div class="btn1">
+                    <input type="submit" name="submitt" value="Daftar" class="btn solid"
+                        onclick="return confirm('Klik Oke Jika Data Sudah Sesuai. Antrianmu Akan Segera Diproses.. Silahkan Tunggu Pemberitahuan Giliranmu Di WhatsApp. Terima Kasih.')" />
+                </div>
+
+                <p class="social-text">Silahkan isi form di atas dengan benar.</p>
+            </form>
+            <form id="form" method="POST" action="conf/autentikasi.php" class="sign-up-form">
+                <h2 class="title">Login</h2>
+                <div class="input-field">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required/>
+                </div>
+                <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required/>
+                </div>
+                <input type="submit" name="submit" class="btn" value="Masuk" />
+                <p class="social-text">Silahkan masukkan Username dan Password dengan benar.</p>
+            </form>
+            </div>
+        </div>
+
+        <div class="panels-container">
+            <div class="panel left-panel">
+            <div class="content">
+                <h3>Antrian Online Pegadaian</h3>
+                <p>
+                Selamat datang di website Antrian Digital Pegadaian!
+                </p>
+                <button class="btn transparent" id="sign-up-btn">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-connectdevelop"></i>
+                    </a>
+                </button>
+            </div>
+            <img src="app/image/P7.svg" class="image" alt="" />
+            </div>
+            <div class="panel right-panel">
+            <div class="content">
+                <h3>Welcome Admin!!</h3>
+                <p>
+                Login disini untuk masuk ke dashboard Antrian Online Pegadaian Tomohon
+                </p>
+                <button class="btn transparent" id="sign-in-btn">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-connectdevelop"></i>
+                    </a>
+                </button>
+            </div>
+            <img src="app/image/P8.svg" class="image" alt="" />
+            </div>
+        </div>
+        </div>
+
+        <script src="app/js/app.js"></script>
+    </body>
+</html>
+
+<!-- JavaScript: Hanya boleh angka di Nomor WA -->
+<script>
+const noWaInput = document.getElementById('no_wa');
+
+// Saat mengetik: hapus semua karakter non-angka
+noWaInput.addEventListener('input', () => {
+    noWaInput.value = noWaInput.value.replace(/\D/g, '');
+});
+
+// Validasi sebelum submit form
+function validateForm() {
+    const noWa = noWaInput.value.trim();
+
+    // Cek apakah nomor kosong atau tidak sesuai format
+    if (!/^\d{10,15}$/.test(noWa)) {
+        alert("Nomor WhatsApp harus berisi 10–15 digit angka!");
+        noWaInput.focus();
+        return false;
+    }
+
+    return true; // lanjutkan submit
+}
+</script>
